@@ -1,0 +1,10 @@
+[package]
+name = "atto-cluster-formal"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+atto-messaging = { git = "https://github.com/atto-cluster/atto-messaging.git", rev = "9ca337c0b3b4cfa0c9f78ba60c7a3d4d57c336a8" }
+atto-registry = { git = "https://github.com/atto-cluster/atto-registry.git", rev = "39217f851fbca614b0920fd5aa52aec8b0622657" }
+
