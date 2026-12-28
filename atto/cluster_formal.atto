@@ -1,0 +1,34 @@
+// atto-cluster-formal: Atto contract fixture — NOT_EXECUTED.
+//
+// The org language policy (README.md) names Rust and Atto as the only
+// implementation and testing languages. tests/model.rs carries the Rust
+// contract model (added on the cluster/protocol-v1 branch, PR #1); this
+// file mirrors the same rules in Atto. The Atto backend for this repo
+// has not been verified yet, so every case here is NOT_EXECUTED until a
+// backend lands and this file actually runs. Skipped cases never count
+// as passing.
+use namespace cluster_formal;
+
+// Positive: no double ownership. A resource has at most one owner at any
+// instant.
+pub fnc no_double_ownership(int owners) -> bool {
+  return owners <= 1;
+}
+
+// Positive: credit conservation. Credit is neither created nor destroyed
+// — held plus in-flight always equals the total.
+pub fnc credits_conserved(int total, int held, int in_flight) -> bool {
+  return held + in_flight == total;
+}
+
+// Positive: conditional liveness. Progress is guaranteed only where its
+// preconditions hold; outside them, quiescence is correct.
+pub fnc live(int preconditions_hold) -> bool {
+  return preconditions_hold == 1;
+}
+
+// Negative: every trace is traceable to a rule. An unattributed step is
+// a violation.
+pub fnc traceable(int has_rule_attribution) -> bool {
+  return has_rule_attribution == 1;
+}
