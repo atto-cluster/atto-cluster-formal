@@ -11,4 +11,4 @@ atto-streams = { git = "https://github.com/atto-cluster/atto-streams.git", rev =
 tempfile = "3"
 
 [dev-dependencies]
-atto-node = { git = "https://github.com/atto-cluster/atto-node.git", rev = "64f1cc4f644366f41d2312a24126ec13c25cf474" }
+atto-node = { git = "https://github.com/atto-cluster/atto-node.git", rev = "9f59ec59724fa292ad30d8c727eca2508d1e565e" }
