@@ -11,6 +11,6 @@ atto-streams = { git = "https://github.com/atto-cluster/atto-streams.git", rev =
 tempfile = "3"
 
 [dev-dependencies]
-atto-consensus = { git = "https://github.com/atto-cluster/atto-consensus.git", rev = "79b8126448a769161988b7a330a5938ac3500f1b" }
+atto-consensus = { git = "https://github.com/atto-cluster/atto-consensus.git", rev = "215eccf43e9604c20e0d265472c8d65c031e0160" }
 serde_json = "1"
 atto-node = { git = "https://github.com/atto-cluster/atto-node.git", rev = "3759961b33cfb6eeb560bdfe2cca6db9fe5ef972" }

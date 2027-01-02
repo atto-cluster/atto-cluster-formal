@@ -139,6 +139,10 @@ fn canonical_committed_interleavings_refine_exclusive_ownership() {
         let duplicate=deliver(m.group,term,generation,m.seq);
         let mut copy=a[owner].clone();
         assert_eq!(copy.apply(&duplicate,term).status,Status::Processed);
+        if m.seq>1 {
+            let passed=deliver(m.group,term,generation,m.seq-1);
+            assert_eq!(copy.apply(&passed,term).status,Status::Stale);
+        }
         let wrong=Call{value:99,..duplicate.clone()};
         assert_eq!(copy.apply(&wrong,term).status,Status::Rejected);
         assert_eq!(copy.image(9),a[owner].image(9));
