@@ -120,3 +120,23 @@ with a scalar Rust host must return 42 and close its record region. Deleting the
 epoch check in a temporary copy must change that result to 44. This
 exercises the inline source profile. It does not test packaged imports
 or count as a second compiler backend.
+
+
+## Canonical migration refinement
+
+`cargo test --test keyed_moves -- --nocapture` executes the Rust Book
+used by the scoped quorum daemon. A separate reference history predicts
+the only allowed owner, logical sequence and guest state. The explorer
+checks all nondecreasing delivery cut points for up to three migrations
+across three groups and three deliveries, with one independent leader
+term change per group. It restores all durable images on every state,
+replays old installs, tries superseded terms and generations, and checks
+that conflicting duplicate inputs cannot alter the checkpoint.
+
+The independent combinatorial count is 2,280 states, including 880 frozen
+states. A progress witness takes at most one committed install followed by
+one delivery, assuming an eventual stable leader, reachable quorums,
+available capacity, fair retries, one sequencer and no further migrations.
+These checks concern committed application commands. They assume Raft's
+ordering and authenticated exports. They do not establish election
+liveness, safety against dishonest voters or unbounded temporal liveness.

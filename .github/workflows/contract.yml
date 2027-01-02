@@ -11,3 +11,6 @@ jobs:
         with:
           persist-credentials: false
       - run: cargo test --all-targets --verbose
+
+      - name: Report committed migration coverage
+        run: cargo test --test keyed_moves -- --nocapture
