@@ -6,7 +6,7 @@ publish = false
 
 [dependencies]
 atto-messaging = { git = "https://github.com/atto-cluster/atto-messaging.git", rev = "e63669b8b4f12e4e8b13d025b249219ff6333ba2" }
-atto-registry = { git = "https://github.com/atto-cluster/atto-registry.git", rev = "6c79ed4bcec0aed77a242ffa78afb91d071a6d3a" }
+atto-registry = { git = "https://github.com/atto-cluster/atto-registry.git", rev = "2bf56b974f9bbe8d2bab1bc3b3bdbc9635c3782a" }
 atto-streams = { git = "https://github.com/atto-cluster/atto-streams.git", rev = "dd74f7ffd5b3206ce4c723a89416a273d6f80366" }
 tempfile = "3"
 

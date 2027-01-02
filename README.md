@@ -103,3 +103,20 @@ Consensus, scheduling fairness and authenticated transport are assumed.
 A separate exhaustive six-event test uses the real shared credit pool
 with 16-byte mobile and 8-byte legacy requests. Old permits remain charged
 through a change of leadership until their final consumer releases them.
+
+### Common library and delivery checks
+
+The inventory in tests/library-layers-v1.json is the candidate from
+atto-common-source 358fe4fd5771687cf6f0c8964a071518f3c2c153.
+Run `cargo test --test library_profiles -- --nocapture` to compare the
+registry against an independent bottom-up resolver for 186 units, four
+layers and all 32 combinations of the five optional capabilities present.
+This checks hosted admission decisions only.
+
+The separate delivery workflow checks out the public shared module and
+guest fixture pinned by Theatre, verifies both Git blob IDs, and feeds
+their concatenation to the Cranelift compiler. The native guest linked
+with the LLVM repository's runtime must return 42. Deleting the written
+epoch check in a temporary copy must change that result to 44. This
+exercises the inline source profile. It does not test packaged imports
+or count as a second compiler backend.
