@@ -1,4 +1,4 @@
-//! Run from a clean CI workspace. The compiler and runtime are separate pins.
+//! Run from a clean CI workspace. The native guest uses the nominal entry ABI.
 use std::{fs, path::Path, process::{Command,Stdio}};
 
 fn source(path: &str, blob: &str) -> String {
@@ -19,11 +19,13 @@ fn run(name: &str, unit: &str, fixture: &str, expected: i32) {
         .arg("emit-hosted-nominal-object-v1").arg(path)
         .stdout(Stdio::from(fs::File::create(&object).unwrap())).status().unwrap();
     assert!(build.success());
-    let link = Command::new("bash").arg("runtime/scripts/build-native-source-cli.sh")
-        .arg(&object).arg(dir).status().unwrap();
+    let binary = dir.join("scalar");
+    let link = Command::new("rustc").args(["--edition","2021","verification/nominal.rs","-C"])
+        .arg(format!("link-arg={}",object.display())).arg("-o").arg(&binary).status().unwrap();
     assert!(link.success());
-    let outcome = Command::new(dir.join("native-cli")).stdin(Stdio::null()).status().unwrap();
-    assert_eq!(outcome.code(),Some(expected),"{name}");
+    let outcome = Command::new(binary).stdin(Stdio::null()).output().unwrap();
+    assert!(outcome.status.success(),"{name}: {}",String::from_utf8_lossy(&outcome.stderr));
+    assert_eq!(String::from_utf8(outcome.stdout).unwrap().trim(),expected.to_string(),"{name}");
     println!("delivery {name} returned {expected}");
 }
 

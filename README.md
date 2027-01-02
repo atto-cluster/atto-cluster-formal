@@ -116,7 +116,7 @@ This checks hosted admission decisions only.
 The separate delivery workflow checks out the public shared module and
 guest fixture pinned by Theatre, verifies both Git blob IDs, and feeds
 their concatenation to the Cranelift compiler. The native guest linked
-with the LLVM repository's runtime must return 42. Deleting the written
+with a scalar Rust host must return 42 and close its record region. Deleting the written
 epoch check in a temporary copy must change that result to 44. This
 exercises the inline source profile. It does not test packaged imports
 or count as a second compiler backend.

@@ -22,12 +22,6 @@ jobs:
           ref: a8dd8f4ca34e4bb384ae2307e4bba6639bd11408
           path: compiler
           persist-credentials: false
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          repository: atto-lang/atto-source.llvm
-          ref: f295bbca472e09c2a2603e0ccb408739abc315c8
-          path: runtime
-          persist-credentials: false
       - run: cargo build --locked --manifest-path compiler/Cargo.toml --bin orescranelift
       - run: rustc --edition 2021 verification/delivery.rs -o check-delivery
       - run: ./check-delivery
