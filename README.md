@@ -88,3 +88,18 @@ Support ZeroMQ-inspired brokerless direct messaging, optional active-active live
 ## Mandatory deployment portability: OCI optional
 
 Native host processes on bare metal and VMs, OCI containers, and mixed native/container clusters are first-class deployment modes. Docker, Kubernetes and containerd are optional, never prerequisites. Use identical wire protocols, logical identities, discovery, supervision and consensus semantics. Explicitly configure endpoints, credentials, persistent storage and resource limits; fail closed if required isolation is unavailable. Qualify native-only, OCI-only and mixed multi-process deployments, including restart and recovery. Only Rust and Atto are approved for implementation and executable testing. These are acceptance requirements, not verified support.
+
+### Repeated migration and shared credits
+
+Run `cargo test --test generation_flights -- --nocapture`. Two Fold actors
+start on opposite groups. The test explores two moves each, loss of either
+receipt, arbitrary interleaving, and recovery from actual serialized Mobile
+states. Every reached state has a tested recovery schedule of at most four
+successful install or delivery actions once both groups are healthy,
+placement stops changing, capacity is available and replies arrive. This
+is a constructive bounded reachability check under those assumptions.
+Consensus, scheduling fairness and authenticated transport are assumed.
+
+A separate exhaustive six-event test uses the real shared credit pool
+with 16-byte mobile and 8-byte legacy requests. Old permits remain charged
+through a change of leadership until their final consumer releases them.

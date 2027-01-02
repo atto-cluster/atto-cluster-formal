@@ -5,7 +5,7 @@ edition = "2021"
 publish = false
 
 [dependencies]
-atto-messaging = { git = "https://github.com/atto-cluster/atto-messaging.git", rev = "9ca337c0b3b4cfa0c9f78ba60c7a3d4d57c336a8" }
+atto-messaging = { git = "https://github.com/atto-cluster/atto-messaging.git", rev = "e63669b8b4f12e4e8b13d025b249219ff6333ba2" }
 atto-registry = { git = "https://github.com/atto-cluster/atto-registry.git", rev = "6c79ed4bcec0aed77a242ffa78afb91d071a6d3a" }
 atto-streams = { git = "https://github.com/atto-cluster/atto-streams.git", rev = "dd74f7ffd5b3206ce4c723a89416a273d6f80366" }
 tempfile = "3"
